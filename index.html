@@ -1,55 +1,112 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
+<html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ramadan Countdown 🌙</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<title>Ramadan 2027 - Sulthon</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(circle at top,#243b7a,#070b1d 65%);text-align:center;padding:50px 18px;overflow-x:hidden}
-.star{position:fixed;background:#fff;border-radius:50%;opacity:.8;animation:tw 2s infinite alternate}
-@keyframes tw{from{opacity:.2}to{opacity:1}}
-.moon{font-size:76px;filter:drop-shadow(0 0 25px gold);animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-h1{font-size:clamp(34px,8vw,56px);margin:8px 0;font-weight:800}
-h1 span{color:#ffd166}
-p{opacity:.8;font-weight:300}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:34px auto}
-.card{background:rgba(255,255,255,.09);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 5px}
-.num{font-size:clamp(28px,7vw,44px);font-weight:800;color:#ffd166}
-.lab{font-size:12px;letter-spacing:2px;opacity:.75}
-button{border:0;cursor:pointer;font-family:Poppins;font-weight:600;padding:14px 22px;border-radius:999px;margin:6px}
-#music{background:#ffd166;color:#111}
-#share{background:#25d366;color:#fff}
-footer{margin-top:38px;opacity:.65;font-size:13px}
-</style>
-</head>
-<body>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;color:#fff;background:linear-gradient(180deg,#071633,#0b3b4f 55%,#0f766e);min-height:100vh;overflow-x:hidden}
+.star{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 2s infinite alternate;opacity:.7}
+@keyframes tw{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.4)}}
+.moon{font-size:76px;text-align:center;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 25px gold)}
+@keyframes float{50%{transform:translateY(-14px) rotate(-6deg)}}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 110px;position:relative}
+h1{text-align:center;margin:4px 0}.sub{text-align:center;opacity:.85}
+.card{background:rgba(255,255,255,.13);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 15px 35px rgba(0,0,0,.25);animation:up .6s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.count b{font-size:28px;display:block;color:#fde68a}
+button{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#f59e0b,#fde68a);color:#422006}
+.page{display:none}.page.on{display:block}
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,520px);display:grid;grid-template-columns:repeat(4,1fr);background:rgba(3,20,40,.85);backdrop-filter:blur(16px);border-radius:24px;padding:8px;z-index:9}
+nav button{background:transparent;color:#fff;padding:10px 2px;font-size:13px}
+nav button.on{background:#f59e0b;color:#111}
+#tasbihBtn{width:210px;height:210px;border-radius:50%;font-size:52px;display:block;margin:18px auto;transition:.15s}
+#tasbihBtn:active{transform:scale(.93)}
+select{width:100%;padding:13px;border-radius:14px;border:0;font-size:17px}
+.row{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.18)}
+.row b{color:#fde68a}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;display:none;margin-top:14px}
+</style></head><body>
+<div class="wrap">
 <div class="moon">🌙</div>
-<h1>Ramadan <span>Countdown</span></h1>
-<p>Menuju bulan penuh berkah ✨<br>8 Februari 2027</p>
+<h1>Ramadan 2027</h1><p class="sub">1448 H • Bandung • by Sulthon ✨</p>
 
-<div class="grid">
-<div class="card"><div class="num" id="d">0</div><div class="lab">HARI</div></div>
-<div class="card"><div class="num" id="h">0</div><div class="lab">JAM</div></div>
-<div class="card"><div class="num" id="m">0</div><div class="lab">MENIT</div></div>
-<div class="card"><div class="num" id="s">0</div><div class="lab">DETIK</div></div>
+<section id="home" class="page on">
+<div class="card"><h2>⏳ Hitung Mundur Puasa</h2>
+<div class="count">
+<div><b id="d">0</b>Hari</div><div><b id="h">0</b>Jam</div>
+<div><b id="m">0</b>Menit</div><div><b id="s">0</b>Detik</div></div>
+<p>1 Ramadan: <b>Senin, 8 Februari 2027</b><br><small>*Perkiraan, menunggu sidang isbat</small></p></div>
+
+<div class="card"><h2>🎵 Maher Zain - Ramadan</h2>
+<p>Versi Bahasa Indonesia</p>
+<button onclick="playSong()">▶ Putar Lagu</button>
+<iframe id="song" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+</section>
+
+<section id="tasbih" class="page"><div class="card">
+<h2>📿 Tasbih Digital</h2>
+<select id="dzikir"><option>Subhanallah</option><option>Alhamdulillah</option>
+<option>Allahu Akbar</option><option>Laa ilaaha illallah</option>
+<option>Astaghfirullah</option><option>Allahumma sholli 'ala Muhammad</option></select>
+<button id="tasbihBtn" onclick="tap()">0</button>
+<p style="text-align:center">Target 33 • <span id="round">Putaran 1</span></p>
+<button onclick="resetT()" style="width:100%">↺ Ulangi</button>
+</div></section>
+
+<section id="jadwal" class="page"><div class="card">
+<h2>🗓️ Jadwal Ramadan 2027</h2><div id="list"></div>
+</div></section>
+
+<section id="solat" class="page"><div class="card">
+<h2>🕌 Jadwal Solat Bandung</h2><p id="today"></p><div id="pray">Memuat...</div>
+</div></section>
 </div>
 
-<button id="music">▶ Putar Lagu Ramadan</button>
-<button id="share">Share ke WhatsApp</button>
-<footer>Dibuat oleh Sulthon 💙</footer>
-
-<audio id="audio" loop src="https://archive.org/download/english-anasheed-song-islamic-61-nasheed/027-welcomeORamadaan.mp3"></audio>
+<nav>
+<button class="on" onclick="go('home',this)">🏠<br>Beranda</button>
+<button onclick="go('tasbih',this)">📿<br>Tasbih</button>
+<button onclick="go('jadwal',this)">🗓️<br>Jadwal</button>
+<button onclick="go('solat',this)">🕌<br>Solat</button>
+</nav>
 
 <script>
-for(let i=0;i<90;i++){let s=document.createElement('div');s.className='star';let z=Math.random()*3+1;s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;document.body.appendChild(s)}
-const target=new Date('2027-02-08T00:00:00').getTime();
-function tick(){let x=Math.max(0,target-Date.now());d.textContent=Math.floor(x/864e5);h.textContent=String(Math.floor(x/36e5)%24).padStart(2,'0');m.textContent=String(Math.floor(x/6e4)%60).padStart(2,'0');s.textContent=String(Math.floor(x/1e3)%60).padStart(2,'0')}
-tick();setInterval(tick,1000);
-let a=document.getElementById('audio'),b=document.getElementById('music');
-b.onclick=()=>{if(a.paused){a.play();b.textContent='⏸ Pause Lagu'}else{a.pause();b.textContent='▶ Putar Lagu Ramadan'}};
-share.onclick=()=>open('https://wa.me/?text='+encodeURIComponent('🌙 Countdown Ramadan: https://sulthonidwork.github.io'));
-</script>
-</body>
-</html>
+for(let i=0;i<70;i++){let e=document.createElement('div');e.className='star';
+e.style.left=Math.random()*100+'vw';e.style.top=Math.random()*100+'vh';
+e.style.animationDelay=Math.random()*2+'s';document.body.append(e)}
+
+function go(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+document.getElementById(id).classList.add('on');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');scrollTo(0,0)}
+
+function playSong(){let f=document.getElementById('song');f.style.display='block';
+f.src='https://www.youtube.com/embed/IhIiusMJsgU?autoplay=1&rel=0'}
+
+let target=new Date('2027-02-08T00:00:00+07:00');
+setInterval(()=>{let x=Math.max(0,target-new Date());
+d.textContent=Math.floor(x/864e5);h.textContent=Math.floor(x/36e5)%24;
+m.textContent=Math.floor(x/6e4)%60;s.textContent=Math.floor(x/1e3)%60},1000);
+
+let c=0,r=1;
+function tap(){c++;if(navigator.vibrate)navigator.vibrate(30);
+if(c>33){c=1;r++}tasbihBtn.textContent=c;round.textContent='Putaran '+r}
+function resetT(){c=0;r=1;tasbihBtn.textContent=0;round.textContent='Putaran 1'}
+dzikir.onchange=resetT;
+
+let penting={'2027-02-07':'🌙 Tarawih pertama (malam)','2027-02-08':'⭐ 1 Ramadan, awal puasa',
+'2027-02-24':'📖 Nuzulul Quran, 17 Ramadan','2027-03-09':'🎉 Perkiraan Idul Fitri'};
+for(let i=0;i<30;i++){let t=new Date(2027,1,8+i),k=t.toISOString().slice(0,10);
+list.innerHTML+=`<div class="row"><span>${i+1} Ramadan<br><small>${t.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</small></span><b>${penting[k]||''}</b></div>`}
+list.innerHTML+=`<div class="row"><span>Idul Fitri 1 Syawal</span><b>9 / 10 Mar 2027*</b></div>`;
+
+today.textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+fetch('https://api.aladhan.com/v1/timingsByCity?city=Bandung&country=Indonesia&method=20')
+.then(x=>x.json()).then(x=>{let t=x.data.timings;
+pray.innerHTML=[['🌅 Imsak',t.Imsak],['🌄 Subuh',t.Fajr],['☀️ Dzuhur',t.Dhuhr],
+['🌤️ Ashar',t.Asr],['🌇 Maghrib / Buka',t.Maghrib],['🌙 Isya',t.Isha]]
+.map(a=>`<div class="row"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')})
+.catch(()=>pray.textContent='Gagal memuat, cek internet ya');
+</script></body></html>
+
+
+
