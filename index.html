@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadhan 2027 • Hitung Mundur Otomatis</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Amiri:wght@400;700&family=Dancing+Script:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+  body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0a0e27 0%,#1a1a3e 50%,#2d1b4e 100%);
+    color:#fff;overflow-x:hidden;position:relative;
+  }
+
+  /* Animated background */
+  .bg-anim{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+  .moon{position:fixed;top:5%;right:5%;font-size:80px;animation:moonFloat 6s infinite ease-in-out;z-index:1;filter:drop-shadow(0 0 30px rgba(255,215,0,.6))}
+  @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-20px) rotate(10deg)}}
+
+  .container{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:30px 20px}
+
+  /* Hero */
+  .hero{text-align:center;padding:40px 20px;animation:fadeUp 1s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .arabic{font-family:'Amiri',serif;font-size:42px;color:#ffd700;text-shadow:0 0 20px rgba(255,215,0,.5);margin-bottom:10px}
+  .title{font-size:48px;font-weight:800;background:linear-gradient(90deg,#ffd700,#ff6b9d,#c471ed,#ffd700);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4s linear infinite;letter-spacing:2px}
+  @keyframes shine{to{background-position:200% center}}
+  .subtitle{color:#b8c6db;margin-top:10px;font-size:16px;letter-spacing:3px;text-transform:uppercase}
+  .target-date{color:#ffd700;margin-top:15px;font-size:14px;letter-spacing:2px}
+
+  /* Countdown dengan FLIP animation */
+  .countdown{display:flex;justify-content:center;gap:15px;margin:40px 0;flex-wrap:wrap}
+  .time-box{
+    background:rgba(255,255,255,.08);backdrop-filter:blur(15px);
+    border:1px solid rgba(255,215,0,.3);border-radius:20px;
+    padding:25px 20px;min-width:130px;text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 0 20px rgba(255,215,0,.05);
+    position:relative;overflow:hidden;
+  }
+  .time-box::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:50%;
+    background:linear-gradient(180deg,rgba(255,215,0,.1),transparent);
+    pointer-events:none;
+  }
+  .time-num{
+    font-family:'Orbitron',monospace;
+    font-size:56px;font-weight:900;color:#ffd700;
+    text-shadow:0 0 20px rgba(255,215,0,.6),0 0 40px rgba(255,215,0,.3);
+    display:inline-block;
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+  }
+  .time-num.flip{animation:flipNum .6s ease}
+  @keyframes flipNum{
+    0%{transform:rotateX(0);opacity:1}
+    50%{transform:rotateX(90deg);opacity:0;color:#ff6b9d}
+    100%{transform:rotateX(0);opacity:1}
+  }
+  .time-label{font-size:12px;color:#b8c6db;text-transform:uppercase;letter-spacing:3px;margin-top:8px;font-weight:600}
+
+  /* Progress bar */
+  .progress-wrap{margin:30px auto;max-width:600px}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:#b8c6db;margin-bottom:8px;letter-spacing:2px}
+  .progress-bar{height:8px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden;position:relative}
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,#ffd700,#ff6b9d,#c471ed);
+    border-radius:50px;
+    transition:width 1s ease;
+    box-shadow:0 0 20px rgba(255,215,0,.6);
+    position:relative;
+  }
+  .progress-fill::after{
+    content:'';position:absolute;right:0;top:0;bottom:0;width:20px;
+    background:rgba(255,255,255,.6);border-radius:50%;
+    animation:glow 1.5s infinite;
+  }
+  @keyframes glow{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:30px}
+  .card{
+    background:rgba(255,255,255,.06);backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.1);border-radius:25px;
+    padding:25px;transition:all .4s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(255,215,0,.15);border-color:rgba(255,215,0,.4)}
+  .card h2{font-size:22px;margin-bottom:15px;color:#ffd700;display:flex;align-items:center;gap:10px}
+
+  /* Prayer */
+  .prayer-list{display:flex;flex-direction:column;gap:10px}
+  .prayer-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 15px;background:rgba(255,255,255,.05);border-radius:12px;
+    border-left:3px solid #ffd700;transition:all .3s;
+  }
+  .prayer-item:hover{background:rgba(255,215,0,.1);transform:translateX(5px)}
+  .prayer-item.active{background:linear-gradient(90deg,rgba(255,215,0,.2),transparent);border-left-color:#ff6b9d}
+  .prayer-name{font-weight:600;display:flex;align-items:center;gap:8px}
+  .prayer-time{color:#ffd700;font-weight:600;font-family:'Orbitron',monospace}
+  .location-info{font-size:13px;color:#b8c6db;margin-bottom:15px;display:flex;align-items:center;gap:5px}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border:none;border-radius:50px;
+    font-weight:600;cursor:pointer;transition:all .3s;
+    font-size:14px;text-decoration:none;color:#fff;
+  }
+  .btn-primary{background:linear-gradient(135deg,#ffd700,#ff6b9d);color:#0f2027}
+  .btn-primary:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(255,107,157,.4)}
+  .btn-wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+  .btn-wa:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(37,211,102,.4)}
+  .btn-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+
+  /* Tasbih */
+  .tasbih{text-align:center}
+  .tasbih-counter{
+    font-family:'Orbitron',monospace;
+    font-size:90px;font-weight:900;color:#ffd700;
+    text-shadow:0 0 30px rgba(255,215,0,.5);
+    margin:20px 0;transition:transform .2s;
+  }
+  .tasbih-counter.pop{animation:pop .3s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+  .tasbih-dzikir{font-family:'Amiri',serif;font-size:32px;color:#c471ed;margin:10px 0}
+  .tasbih-meaning{color:#b8c6db;font-size:14px;margin-bottom:20px}
+  .tasbih-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .click-area{
+    width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,#ffd700,#ff6b9d);
+    display:flex;align-items:center;justify-content:center;
+    margin:20px auto;cursor:pointer;font-size:40px;color:#0f2027;
+    box-shadow:0 0 40px rgba(255,215,0,.4);
+    transition:transform .1s;user-select:none;
+  }
+  .click-area:active{transform:scale(.95)}
+
+  /* Audio */
+  .audio-player{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+  .audio-player audio{flex:1;min-width:200px}
+  .share-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+
+  /* Developer footer */
+  .dev-footer{
+    text-align:center;margin-top:60px;padding:30px;
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .dev-label{font-size:12px;letter-spacing:4px;color:#b8c6db;text-transform:uppercase}
+  .dev-name{
+    font-family:'Dancing Script',cursive;font-size:60px;font-weight:700;
+    background:linear-gradient(90deg,#ffd700,#ff6b9d,#c471ed,#12c2e9);
+    background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 5s linear infinite;margin:10px 0;
+  }
+  .dev-sub{color:#b8c6db;font-size:13px}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:linear-gradient(135deg,#25d366,#128c7e);padding:15px 25px;
+    border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    transition:transform .4s;z-index:100;font-weight:600;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* Live indicator */
+  .live-dot{
+    display:inline-block;width:10px;height:10px;border-radius:50%;
+    background:#ff3b3b;margin-right:6px;animation:blink 1s infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  @media(max-width:600px){
+    .title{font-size:32px}
+    .arabic{font-size:30px}
+    .time-num{font-size:40px}
+    .time-box{min-width:75px;padding:18px 10px}
+    .dev-name{font-size:42px}
+    .tasbih-counter{font-size:70px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-anim" id="bgAnim"></div>
+<div class="moon">🌙</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="arabic">رَمَضَانُ المُبَارَك</div>
+    <h1 class="title">MENUJU RAMADHAN 2027</h1>
+    <p class="subtitle">1448 Hijriyah • Bulan Penuh Berkah</p>
+    <div class="target-date">🎯 Target: <strong>8 Februari 2027</strong> (1 Ramadhan 1448 H)</div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <div class="time-num" id="days">00</div>
+        <div class="time-label">Hari</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="hours">00</div>
+        <div class="time-label">Jam</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="minutes">00</div>
+        <div class="time-label">Menit</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="seconds">00</div>
+        <div class="time-label">Detik</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span><span class="live-dot"></span>LIVE</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- JADWAL SHOLAT -->
+    <div class="card">
+      <h2>🕌 Jadwal Sholat Hari Ini</h2>
+      <div class="location-info" id="locationInfo">📍 Memuat lokasi...</div>
+      <div class="prayer-list" id="prayerList">
+        <div class="prayer-item"><span class="prayer-name">⏳ Memuat...</span></div>
+      </div>
+      <div style="margin-top:15px">
+        <button class="btn btn-ghost" onclick="getLocation()">🔄 Refresh Lokasi</button>
+      </div>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="card">
+      <h2>🎵 Murottal Al-Quran</h2>
+      <p style="color:#b8c6db;font-size:14px;margin-bottom:15px">Lantunan suci menemani harimu</p>
+      <div class="audio-player">
+        <audio id="audioPlayer" controls loop>
+          <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+      <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="changeTrack('https://server8.mp3quran.net/afs/001.mp3','Al-Fatihah')">📖 Al-Fatihah</button>
+        <button class="btn btn-ghost" onclick="changeTrack('https://server8.mp3quran.net/afs/036.mp3','Yasin')">📖 Yasin</button>
+        <button class="btn btn-ghost" onclick="changeTrack('https://server8.mp3quran.net/afs/055.mp3','Ar-Rahman')">📖 Ar-Rahman</button>
+      </div>
+    </div>
+
+    <!-- TASBIH -->
+    <div class="card tasbih">
+      <h2 style="justify-content:center">📿 Tasbih Digital</h2>
+      <div class="tasbih-dzikir" id="dzikirText">سُبْحَانَ اللّٰهِ</div>
+      <div class="tasbih-meaning" id="dzikirMeaning">Maha Suci Allah</div>
+      <div class="click-area" id="tasbihBtn" onclick="incrementTasbih()">☝️</div>
+      <div class="tasbih-counter" id="tasbihCount">0</div>
+      <div class="tasbih-btns">
+        <button class="btn btn-ghost" onclick="changeDzikir(-1)">◀ Sebelumnya</button>
+        <button class="btn btn-primary" onclick="resetTasbih()">🔄 Reset</button>
+        <button class="btn btn-ghost" onclick="changeDzikir(1)">Berikutnya ▶</button>
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <div class="card">
+      <h2>📤 Bagikan ke Keluarga</h2>
+      <p style="color:#b8c6db;font-size:14px;margin-bottom:15px">Ajak keluarga bersiap menyambut bulan suci</p>
+      <div class="share-box">
+        <a class="btn btn-wa" onclick="shareWA('family')">💚 Ke Keluarga</a>
+        <a class="btn btn-wa" onclick="shareWA('friend')">💚 Ke Teman</a>
+        <a class="btn btn-wa" onclick="shareWA('group')">💚 Grup WA</a>
+      </div>
+      <div style="margin-top:15px">
+        <button class="btn btn-ghost" onclick="copyLink()">📋 Salin Link</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DEVELOPER FOOTER -->
+  <footer class="dev-footer">
+    <div class="dev-label">Crafted with ❤ by</div>
+    <div class="dev-name">Sulthon</div>
+    <div class="dev-sub">Web Developer • Ramadhan 2027 Edition</div>
+    <div style="margin-top:15px;font-size:20px">🌙 ✨ 🕌</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">✅ Berhasil!</div>
+
+<script>
+  // ===== STARS BACKGROUND =====
+  const bgAnim = document.getElementById('bgAnim');
+  for(let i=0;i<100;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*3+1;
+    s.style.width=size+'px';s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*3+'s';
+    bgAnim.appendChild(s);
+  }
+
+  // ===== COUNTDOWN RAMADHAN 2027 =====
+  // 1 Ramadhan 1448 H ≈ 8 Februari 2027 (estimasi hisab)
+  const RAMADHAN_DATE = new Date('2027-02-08T00:00:00').getTime();
+  // Titik awal perhitungan (misal 1 bulan sebelumnya) untuk progress bar
+  const START_TRACK = new Date('2027-01-01T00:00:00').getTime();
+
+  let prevValues = {days:'',hours:'',minutes:'',seconds:''};
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const diff = RAMADHAN_DATE - now;
+
+    // Progress bar
+    const totalDuration = RAMADHAN_DATE - START_TRACK;
+    const elapsed = now - START_TRACK;
+    let percent = Math.min(100, Math.max(0, (elapsed/totalDuration)*100));
+    document.getElementById('progressFill').style.width = percent.toFixed(2)+'%';
+    document.getElementById('progressPercent').textContent = percent.toFixed(2)+'%';
+
+    if(diff < 0){
+      document.getElementById('countdown').innerHTML='<h2 style="color:#ffd700;font-size:32px;grid-column:1/-1">🌙 Ramadhan Kareem! 🌙</h2>';
+      return;
+    }
+
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+    const s = Math.floor((diff%(1000*60))/1000);
+
+    const vals = {
+      days: String(d).padStart(2,'0'),
+      hours: String(h).padStart(2,'0'),
+      minutes: String(m).padStart(2,'0'),
+      seconds: String(s).padStart(2,'0')
+    };
+
+    // Animasi flip hanya kalau angka berubah
+    for(const key in vals){
+      if(vals[key] !== prevValues[key]){
+        const el = document.getElementById(key);
+        el.textContent = vals[key];
+        el.classList.remove('flip');
+        void el.offsetWidth; // reflow
+        el.classList.add('flip');
+      }
+    }
+    prevValues = vals;
+  }
+
+  // Update setiap 1 detik — OTOMATIS
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ===== JADWAL SHOLAT =====
+  const prayerNames = {Fajr:'Subuh 🌅',Dhuhr:'Dzuhur 🌞',Asr:'Ashar 🌤️',Maghrib:'Maghrib 🌇',Isha:'Isya 🌙'};
+
+  function getLocation(){
+    document.getElementById('locationInfo').innerHTML='📍 Meminta izin lokasi...';
+    if(!navigator.geolocation){loadPrayerDefault();return}
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        const lat=pos.coords.latitude.toFixed(4);
+        const lon=pos.coords.longitude.toFixed(4);
+        document.getElementById('locationInfo').innerHTML=`📍 Lokasi: ${lat}, ${lon}`;
+        fetchPrayerTimes(lat,lon);
+      },
+      err=>{
+        document.getElementById('locationInfo').innerHTML='⚠️ Izin lokasi ditolak. Menampilkan Jakarta.';
+        loadPrayerDefault();
+      },
+      {enableHighAccuracy:true,timeout:10000}
+    );
+  }
+
+  function loadPrayerDefault(){fetchPrayerTimes(-6.2088,106.8456)}
+
+  async function fetchPrayerTimes(lat,lon){
+    try{
+      const date = new Date();
+      const dd=String(date.getDate()).padStart(2,'0');
+      const mm=String(date.getMonth()+1).padStart(2,'0');
+      const yyyy=date.getFullYear();
+      const url=`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=20`;
+      const res=await fetch(url);
+      const data=await res.json();
+      renderPrayer(data.data.timings);
+    }catch(e){
+      document.getElementById('prayerList').innerHTML='<div class="prayer-item">❌ Gagal memuat jadwal</div>';
+    }
+  }
+
+  function renderPrayer(timings){
+    const list=document.getElementById('prayerList');
+    list.innerHTML='';
+    const now=new Date();
+    let activeKey='';
+    const order=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+    for(const key of order){
+      const [h,m]=timings[key].split(':').map(Number);
+      const pDate=new Date();pDate.setHours(h,m,0);
+      if(now<pDate && !activeKey) activeKey=key;
+    }
+    if(!activeKey) activeKey='Fajr';
+
+    for(const key of order){
+      const div=document.createElement('div');
+      div.className='prayer-item'+(key===activeKey?' active':'');
+      div.innerHTML=`<span class="prayer-name">${prayerNames[key]} ${key===activeKey?'<span style="font-size:10px;background:#ff6b9d;padding:2px 8px;border-radius:10px">BERIKUTNYA</span>':''}</span>
+                     <span class="prayer-time">${timings[key]}</span>`;
+      list.appendChild(div);
+    }
+  }
+
+  // ===== TASBIH =====
+  const dzikirs=[
+    {ar:'سُبْحَانَ اللّٰهِ',id:'Maha Suci Allah'},
+    {ar:'الْحَمْدُ لِلّٰهِ',id:'Segala puji bagi Allah'},
+    {ar:'اللّٰهُ أَكْبَرُ',id:'Allah Maha Besar'},
+    {ar:'لَا إِلٰهَ إِلَّا اللّٰهُ',id:'Tiada Tuhan selain Allah'},
+    {ar:'أَسْتَغْفِرُ اللّٰهَ',id:'Aku mohon ampun kepada Allah'}
+  ];
+  let dzikirIdx=0,count=0;
+
+  function incrementTasbih(){
+    count++;
+    const el=document.getElementById('tasbihCount');
+    el.textContent=count;
+    el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+    if(navigator.vibrate)navigator.vibrate(30);
+    if(count%33===0) showToast(`🎉 Alhamdulillah ${count}x!`);
+  }
+  function resetTasbih(){count=0;document.getElementById('tasbihCount').textContent='0';showToast('🔄 Reset berhasil')}
+  function changeDzikir(dir){
+    dzikirIdx=(dzikirIdx+dir+dzikirs.length)%dzikirs.length;
+    document.getElementById('dzikirText').textContent=dzikirs[dzikirIdx].ar;
+    document.getElementById('dzikirMeaning').textContent=dzikirs[dzikirIdx].id;
+    resetTasbih();
+  }
+
+  // ===== SHARE WHATSAPP =====
+  function shareWA(type){
+    const url=window.location.href;
+    let msg='';
+    if(type==='family'){
+      msg=`🌙 *Assalamu'alaikum Keluarga Tercinta* 🌙\n\nAyo persiapkan hati menyambut *Ramadhan 2027* yang tinggal ${prevValues.days} hari lagi!\n\n⏳ Cek hitung mundur:\n👉 ${url}\n\nSemoga kita dipertemukan dengan bulan suci 🤲\n\n— _Dari Sulthon_`;
+    }else if(type==='friend'){
+      msg=`✨ *Hai Sahabat!* ✨\n\nRamadhan 2027 tinggal ${prevValues.days} hari lagi! Yuk persiapkan bareng 🌙\n\nCek countdown di sini:\n${url}`;
+    }else{
+      msg=`🕌 *INFO RAMADHAN 2027* 🕌\n\nBulan suci tinggal ${prevValues.days} hari! Mari persiapkan diri.\n\n📿 Cek countdown & jadwal sholat:\n${url}`;
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+    showToast('✅ Membuka WhatsApp...');
+  }
+
+  function copyLink(){
+    navigator.clipboard.writeText(window.location.href).then(()=>showToast('📋 Link tersalin!'));
+  }
+
+  // ===== AUDIO =====
+  function changeTrack(url,name){
+    const a=document.getElementById('audioPlayer');
+    a.src=url;a.play();
+    showToast('🎵 Memutar: '+name);
+  }
+
+  // ===== TOAST =====
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  }
+
+  // ===== INIT =====
+  getLocation();
+
+  // Keyboard: spasi untuk tasbih
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space' && e.target.tagName!=='BUTTON' && e.target.tagName!=='AUDIO'){
+      e.preventDefault();incrementTasbih();
+    }
+  });
+</script>
+</body>
+</html>
