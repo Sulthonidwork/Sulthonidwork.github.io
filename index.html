@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramadan Countdown 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(circle at top,#243b7a,#070b1d 65%);text-align:center;padding:50px 18px;overflow-x:hidden}
+.star{position:fixed;background:#fff;border-radius:50%;opacity:.8;animation:tw 2s infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.moon{font-size:76px;filter:drop-shadow(0 0 25px gold);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+h1{font-size:clamp(34px,8vw,56px);margin:8px 0;font-weight:800}
+h1 span{color:#ffd166}
+p{opacity:.8;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:34px auto}
+.card{background:rgba(255,255,255,.09);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 5px}
+.num{font-size:clamp(28px,7vw,44px);font-weight:800;color:#ffd166}
+.lab{font-size:12px;letter-spacing:2px;opacity:.75}
+button{border:0;cursor:pointer;font-family:Poppins;font-weight:600;padding:14px 22px;border-radius:999px;margin:6px}
+#music{background:#ffd166;color:#111}
+#share{background:#25d366;color:#fff}
+footer{margin-top:38px;opacity:.65;font-size:13px}
+</style>
+</head>
+<body>
+<div class="moon">🌙</div>
+<h1>Ramadan <span>Countdown</span></h1>
+<p>Menuju bulan penuh berkah ✨<br>8 Februari 2027</p>
+
+<div class="grid">
+<div class="card"><div class="num" id="d">0</div><div class="lab">HARI</div></div>
+<div class="card"><div class="num" id="h">0</div><div class="lab">JAM</div></div>
+<div class="card"><div class="num" id="m">0</div><div class="lab">MENIT</div></div>
+<div class="card"><div class="num" id="s">0</div><div class="lab">DETIK</div></div>
+</div>
+
+<button id="music">▶ Putar Lagu Ramadan</button>
+<button id="share">Share ke WhatsApp</button>
+<footer>Dibuat oleh Sulthon 💙</footer>
+
+<audio id="audio" loop src="https://archive.org/download/english-anasheed-song-islamic-61-nasheed/027-welcomeORamadaan.mp3"></audio>
+
+<script>
+for(let i=0;i<90;i++){let s=document.createElement('div');s.className='star';let z=Math.random()*3+1;s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;document.body.appendChild(s)}
+const target=new Date('2027-02-08T00:00:00').getTime();
+function tick(){let x=Math.max(0,target-Date.now());d.textContent=Math.floor(x/864e5);h.textContent=String(Math.floor(x/36e5)%24).padStart(2,'0');m.textContent=String(Math.floor(x/6e4)%60).padStart(2,'0');s.textContent=String(Math.floor(x/1e3)%60).padStart(2,'0')}
+tick();setInterval(tick,1000);
+let a=document.getElementById('audio'),b=document.getElementById('music');
+b.onclick=()=>{if(a.paused){a.play();b.textContent='⏸ Pause Lagu'}else{a.pause();b.textContent='▶ Putar Lagu Ramadan'}};
+share.onclick=()=>open('https://wa.me/?text='+encodeURIComponent('🌙 Countdown Ramadan: https://sulthonidwork.github.io'));
+</script>
+</body>
+</html>
